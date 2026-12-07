@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m mail_address_scan samples/plain-ten.txt
+set +e
+python3 -B -m mail_address_scan samples/two-mailbox.txt
+rc=$?
+set -e
+if [ "$rc" -ne 1 ]; then
+  printf 'Expected samples/two-mailbox.txt exit 1, got %s\n' "$rc" >&2
+  exit 1
+fi
+# Non-UTF-8 is piped on stdin so the project does not store a non-UTF-8 fixture.
+set +e
+printf 'ada@example\n\377' | python3 -B -m mail_address_scan -
+rc=$?
+set -e
+if [ "$rc" -ne 2 ]; then
+  printf 'Expected non-UTF-8 stdin exit 2, got %s\n' "$rc" >&2
+  exit 1
+fi
