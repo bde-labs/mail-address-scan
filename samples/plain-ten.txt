@@ -1,0 +1,10 @@
+ada@example
+bob@example
+Ada Example <ada@example>
+Bob O'Neil <bob@example>
+Ann-Marie <ann@example>
+"Ann" <ann@example>
+first.last@example
+user+tag@example
+a_b@test
+user@xn--bcher-kva
